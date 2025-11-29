@@ -15,7 +15,7 @@ public class Game {
     private final Player playerO;
     private Player currentPlayer;
     private GameStatus status;
-    private final MoveStrategy computerStrategy;
+    private final Random random;
     
     /**
      * Creates a new Go-Moku game with the specified board dimensions.
@@ -29,7 +29,7 @@ public class Game {
         this.playerO = new Player("Computer", PlayerType.COMPUTER, 'O');
         this.currentPlayer = playerX; // X always starts
         this.status = GameStatus.IN_PROGRESS;
-        this.computerStrategy = new RandomMoveStrategy();
+        this.random = new Random();
     }
     
     /**
@@ -103,7 +103,7 @@ public class Game {
     }
     
     /**
-     * Makes a move for the computer player using the configured strategy.
+     * Makes a random move for the computer player.
      * This method should only be called when it's the computer's turn.
      * 
      * @return the position where the computer placed its stone, or null if the game is not in progress
@@ -113,11 +113,14 @@ public class Game {
             return null;
         }
         
-        Position move = computerStrategy.selectMove(this);
-        if (move != null) {
-            makeMove(move);
+        List<Position> emptyPositions = getEmptyPositions();
+        if (emptyPositions.isEmpty()) {
+            return null;
         }
-        return move;
+        
+        Position randomPosition = emptyPositions.get(random.nextInt(emptyPositions.size()));
+        makeMove(randomPosition);
+        return randomPosition;
     }
     
     /**
