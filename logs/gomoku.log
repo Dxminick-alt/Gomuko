@@ -1,0 +1,2 @@
+2025-11-29 01:12:24.769 [com.gomoku.game.ui.GomokuApp.main()] INFO  com.gomoku.game.ui.GomokuApp - Database initialized successfully
+2025-11-29 01:12:24.770 [com.gomoku.game.ui.GomokuApp.main()] INFO  com.gomoku.game.ui.GomokuApp - Starting Go-Moku game application
